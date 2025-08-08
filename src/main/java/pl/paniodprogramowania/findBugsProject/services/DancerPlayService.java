@@ -55,7 +55,35 @@ public class DancerPlayService {
                         .build();
 
                 var dancePlayEntity = dancePlayEntityList.get(i);
+                var spectacle = DancePlay.builder()
+                        .id(dancePlayEntity.getDancePlayId())
+                        .title(dancePlayEntity.getTitle())
+                        .primaballerina(mappedBallerina)
+                        .build();
 
+                dancePlays.add(spectacle);
+            }
+        }
+
+        return dancePlays;
+    }
+
+    public List<DancePlay> returnDancePlaysForDancer(Long dancerId) {
+        DancerEntity dancer = dancersRepository.findById(dancerId)
+                .orElseThrow(() -> new IllegalArgumentException("Dancer not found with id: " + dancerId));
+
+        List<DancePlay> dancePlays = new ArrayList<>();
+        List<DancePlayEntity> dancePlayEntityList = dancer.getDancePlays();
+
+        for (int i = 0; i < dancePlayEntityList.size(); i++) {
+            var dancePlayEntity = dancePlayEntityList.get(i);
+            if (dancePlayEntity.getPrimaballerina() != null) {
+                var ballerina = dancePlayEntity.getPrimaballerina();
+                Dancer mappedBallerina = Dancer.builder()
+                        .id(ballerina.getDancerId())
+                        .firstName(ballerina.getFirstName())
+                        .lastName(ballerina.getLastName())
+                        .build();
 
                 var spectacle = DancePlay.builder()
                         .id(dancePlayEntity.getDancePlayId())
@@ -64,34 +92,9 @@ public class DancerPlayService {
                         .build();
 
                 dancePlays.add(spectacle);
-
             }
-
-
         }
 
         return dancePlays;
-       /* return dancePlayRepository.findAll().stream().map(dancePlayEntity -> {
-            DancerEntity ballerina = dancePlayEntity.getPrimaballerina(); */
-
-
-    }
-
-    public List<DancePlay> returnDancePlaysForDancer(Long dancerId) {
-        DancerEntity dancer = dancersRepository.findById(dancerId)
-                .orElseThrow(() -> new IllegalArgumentException("Dancer not found with id: " + dancerId));
-
-        return dancer.getDancePlays().stream()
-                .map(dancePlayEntity -> DancePlay.builder()
-                        .id(dancerId)
-                        .title(dancePlayEntity.getTitle())
-                        .primaballerina(Dancer.builder()
-                                .id(dancePlayEntity.getPrimaballerina().getDancerId())
-                                .firstName(dancePlayEntity.getPrimaballerina().getFirstName())
-                                .lastName(dancePlayEntity.getPrimaballerina().getLastName())
-                                .build())
-                        .build())
-                .toList();
-
     }
 }
