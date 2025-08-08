@@ -20,7 +20,7 @@ public class DancerService {
     this.dancersRepository = dancersRepository;
     this.dancerMapper = dancerMapper;
   }
-
+//napisac serwis nowy dancerplayservice
   public long saveDancer(String firstName, String lastName) {
     Optional<DancerEntity> potentialDancer = dancersRepository.findByFirstAndLastName(firstName, lastName);
     if (potentialDancer.isEmpty()) {
